@@ -1,0 +1,93 @@
+public final class io.droidnest.recompositionlens.BadgePosition extends java.lang.Enum<io.droidnest.recompositionlens.BadgePosition> {
+  public static final io.droidnest.recompositionlens.BadgePosition TopStart;
+  public static final io.droidnest.recompositionlens.BadgePosition TopEnd;
+  public static final io.droidnest.recompositionlens.BadgePosition BottomStart;
+  public static final io.droidnest.recompositionlens.BadgePosition BottomEnd;
+  public static io.droidnest.recompositionlens.BadgePosition[] values();
+  public static io.droidnest.recompositionlens.BadgePosition valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<io.droidnest.recompositionlens.BadgePosition> getEntries();
+}
+public final class io.droidnest.recompositionlens.HeatThresholds {
+  public static final int $stable;
+  public io.droidnest.recompositionlens.HeatThresholds(float, float);
+  public io.droidnest.recompositionlens.HeatThresholds(float, float, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final float getWarmPerSecond();
+  public final float getHotPerSecond();
+  public final float component1();
+  public final float component2();
+  public final io.droidnest.recompositionlens.HeatThresholds copy(float, float);
+  public static io.droidnest.recompositionlens.HeatThresholds copy$default(io.droidnest.recompositionlens.HeatThresholds, float, float, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public io.droidnest.recompositionlens.HeatThresholds();
+}
+public final class io.droidnest.recompositionlens.LensConfig {
+  public static final int $stable;
+  public io.droidnest.recompositionlens.LensConfig(boolean, boolean, io.droidnest.recompositionlens.HeatThresholds, int, int, boolean, io.droidnest.recompositionlens.BadgePosition, boolean);
+  public io.droidnest.recompositionlens.LensConfig(boolean, boolean, io.droidnest.recompositionlens.HeatThresholds, int, int, boolean, io.droidnest.recompositionlens.BadgePosition, boolean, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final boolean getEnabled();
+  public final boolean getShowOverlayOnStart();
+  public final io.droidnest.recompositionlens.HeatThresholds getThresholds();
+  public final int getFadeOutMillis();
+  public final int getRateWindowMillis();
+  public final boolean getResetOnNavigation();
+  public final io.droidnest.recompositionlens.BadgePosition getBadgePosition();
+  public final boolean getLogToLogcat();
+  public final boolean component1();
+  public final boolean component2();
+  public final io.droidnest.recompositionlens.HeatThresholds component3();
+  public final int component4();
+  public final int component5();
+  public final boolean component6();
+  public final io.droidnest.recompositionlens.BadgePosition component7();
+  public final boolean component8();
+  public final io.droidnest.recompositionlens.LensConfig copy(boolean, boolean, io.droidnest.recompositionlens.HeatThresholds, int, int, boolean, io.droidnest.recompositionlens.BadgePosition, boolean);
+  public static io.droidnest.recompositionlens.LensConfig copy$default(io.droidnest.recompositionlens.LensConfig, boolean, boolean, io.droidnest.recompositionlens.HeatThresholds, int, int, boolean, io.droidnest.recompositionlens.BadgePosition, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public io.droidnest.recompositionlens.LensConfig();
+}
+public final class io.droidnest.recompositionlens.LensController {
+  public static final io.droidnest.recompositionlens.LensController INSTANCE;
+  public static final int $stable;
+  public final boolean isOverlayVisible();
+  public final void setOverlayVisible(boolean);
+  public final void toggleOverlay();
+  public final void setPanelVisible(boolean);
+  public final void reset();
+  public final int countOf(java.lang.String);
+  public final java.util.Map<java.lang.String, io.droidnest.recompositionlens.LensStats> snapshot();
+}
+public final class io.droidnest.recompositionlens.LensStats {
+  public static final int $stable;
+  public io.droidnest.recompositionlens.LensStats(java.lang.String, java.lang.String, java.lang.String, int, float, float, java.util.Map<java.lang.String, io.droidnest.recompositionlens.LensStats>);
+  public io.droidnest.recompositionlens.LensStats(java.lang.String, java.lang.String, java.lang.String, int, float, float, java.util.Map, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.lang.String getTag();
+  public final java.lang.String getKey();
+  public final java.lang.String getGroup();
+  public final int getCount();
+  public final float getRatePerSecond();
+  public final float getPeakPerSecond();
+  public final java.util.Map<java.lang.String, io.droidnest.recompositionlens.LensStats> getByKey();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final int component4();
+  public final float component5();
+  public final float component6();
+  public final java.util.Map<java.lang.String, io.droidnest.recompositionlens.LensStats> component7();
+  public final io.droidnest.recompositionlens.LensStats copy(java.lang.String, java.lang.String, java.lang.String, int, float, float, java.util.Map<java.lang.String, io.droidnest.recompositionlens.LensStats>);
+  public static io.droidnest.recompositionlens.LensStats copy$default(io.droidnest.recompositionlens.LensStats, java.lang.String, java.lang.String, java.lang.String, int, float, float, java.util.Map, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+public final class io.droidnest.recompositionlens.RecompositionLensKt {
+  public static final void RecompositionLens(io.droidnest.recompositionlens.LensConfig, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+}
+public final class io.droidnest.recompositionlens.RecompositionLensModifierKt {
+  public static final androidx.compose.ui.Modifier recompositionLens(androidx.compose.ui.Modifier, java.lang.String, java.lang.String, java.lang.Object, androidx.compose.runtime.Composer, int, int);
+  public static final void TrackRecompositions(java.lang.String, java.lang.String, java.lang.Object, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+}
