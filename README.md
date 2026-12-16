@@ -2,12 +2,12 @@
 
 **See your Compose recompositions on-device, in real time, without a cable or Layout Inspector.**
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.droidnest/recomposition-lens?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.droidnest/recomposition-lens)
+[![CI](https://github.com/droidnest/recomposition-lens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/droidnest/recomposition-lens/actions/workflows/ci.yml)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202026-4285F4.svg?logo=jetpackcompose)](https://developer.android.com/jetpack/compose)
 ![minSdk](https://img.shields.io/badge/minSdk-23-brightgreen)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 
-> **Status:** pre-1.0. The public API may change until `1.0.0`.
+> **Status:** pre-1.0, not on Maven Central yet: the first release, `0.1.0`, is pending. The public API may change until `1.0.0`.
 
 Recomposition Lens draws a live **heatmap** over your UI: each tracked composable is outlined in a color that shifts from green to red as it recomposes more often. Tap the floating badge to open a panel listing the hottest composables, their counts, and their recompositions per second.
 
@@ -50,6 +50,8 @@ It's built for the moment when a screen "feels janky" and you want an answer in 
 ---
 
 ## Installation
+
+Until `0.1.0` is on Maven Central, publish the library to your local Maven repository with `./gradlew publishToMavenLocal`, add `mavenLocal()` to your repositories and use version `0.1.0-SNAPSHOT`. Once it is released:
 
 ```toml
 # gradle/libs.versions.toml
@@ -307,15 +309,13 @@ When something lights up red, these are the usual suspects:
 | Child red when parent changes | Lambda recreated every recomposition | Use method references or `remember`ed lambdas |
 | Constant red at idle | A `Flow` emitting equal values, or `derivedStateOf` missing | Add `distinctUntilChanged()`, wrap derived values in `derivedStateOf` |
 
-Pair the lens with **[Kairo](https://github.com/droidnest/kairo)** state stores: keep `State` classes immutable and you'll see the heatmap go quiet.
-
 ---
 
 ## Roadmap
 
-- [ ] `0.1`: modifier, wrapper, heatmap overlay, badge, no-op artifact
-- [ ] `0.2`: leaderboard panel, per-key breakdown for lazy lists
-- [ ] `0.3`: `recomposition-lens-test` with budget assertions
+- [x] `0.1`: modifier, wrapper, heatmap overlay, badge, no-op artifact
+- [x] `0.2`: leaderboard panel, per-key breakdown for lazy lists
+- [x] `0.3`: `recomposition-lens-test` with budget assertions
 - [ ] `0.4`: export a session report (JSON / shareable text) for bug reports
 - [ ] `0.5`: Compose Multiplatform support (Desktop, iOS)
 - [ ] `0.6`: optional Kotlin compiler plugin for automatic tracking of all composables
